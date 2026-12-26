@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Saizeriya CLI (Muse)'
+  short_description: 'Use the Saizeriya CLI as Muse at the user table'
+  default_prompt: 'Use $saizeriya-cli-muse to help me operate a Saizeriya session through the CLI.'
