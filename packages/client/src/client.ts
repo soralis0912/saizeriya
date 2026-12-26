@@ -219,6 +219,22 @@ export const createClient = async ({
       return getState()
     })
 
+  const getHistory = async () =>
+    await locker(async () => {
+      const parser = await submitPage({
+        ...createBaseFields('history', state.token),
+        ctrl: 'remember',
+        code: '',
+        'drinkbar-cnt': '0',
+        'alcohol-cnt': '0',
+        'ord-drkbar-cnt': '0',
+      })
+      return {
+        state: getState(),
+        account: parser.getAccountSummary(),
+      } satisfies { state: ClientState; account: AccountSummary }
+    })
+
   const goToAccount = async () =>
     await locker(async () => {
       await submitPage(createBaseFields('account', state.token))
@@ -350,6 +366,7 @@ export const createClient = async ({
     goToMenu,
     goToCart,
     goToHistory,
+    getHistory,
     goToAccount,
     getAccount,
     showReceipt,

@@ -80,6 +80,7 @@ export interface BrowserClient {
   goToMenu(): Promise<ClientState>
   goToCart(): Promise<ClientState>
   goToHistory(): Promise<ClientState>
+  getHistory(): Promise<{ state: ClientState; account: AccountSummary }>
   goToAccount(): Promise<ClientState>
   getAccount(): Promise<{ state: ClientState; account: AccountSummary }>
   showReceipt(): Promise<ClientState>
@@ -719,6 +720,13 @@ export const createBrowserClient = async ({
       return getState()
     })
 
+  const getHistory = async () =>
+    await locker(async () => {
+      await ensurePage('history')
+      const parsed = await parser()
+      return { state: getState(), account: parsed.getAccountSummary() }
+    })
+
   const goToAccount = async () =>
     await locker(async () => {
       await ensurePage('account')
@@ -820,6 +828,7 @@ export const createBrowserClient = async ({
     goToMenu,
     goToCart,
     goToHistory,
+    getHistory,
     goToAccount,
     getAccount,
     showReceipt,

@@ -500,9 +500,16 @@ const runCommand = async (
     case 'menu':
       printState(await client.goToMenu())
       return 'continue'
-    case 'history':
-      printState(await client.goToHistory())
+    case 'history': {
+      if ('getHistory' in client) {
+        const result = await client.getHistory()
+        printAccount(result.account)
+        printState(result.state)
+      } else {
+        printState(await client.goToHistory())
+      }
       return 'continue'
+    }
     case 'reorder':
       printState(await client.reorder(requireArg(args, 1, 'code')))
       return 'continue'
