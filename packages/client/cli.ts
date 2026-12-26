@@ -489,6 +489,12 @@ const runCommand = async (
     case 'receipt': {
       const result = await client.getReceipt()
       printAccount(result.account)
+      if (result.receipt.barcodeValue) {
+        console.log(`barcode: ${result.receipt.barcodeValue}`)
+      }
+      if (result.receipt.barcodeImageSrc) {
+        console.log(`barcode-image: ${result.receipt.barcodeImageSrc}`)
+      }
       return 'continue'
     }
     case 'call': {

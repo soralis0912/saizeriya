@@ -54,6 +54,9 @@ table session. The npm build may lag this repo, so trust `help` output.
 `people` can lock the party size, `submit` sends the cart to the kitchen,
 `account` enters checkout, and `receipt` finalizes checkout and shows
 cashier-barcode instructions. None of these is read-only or idempotent.
+The CLI `receipt` command prints the account lines and total, then
+`barcode: <value>` and `barcode-image: <src>` when the receipt page
+carries them; show that barcode to the user only at actual checkout.
 
 ## Order-history details
 
